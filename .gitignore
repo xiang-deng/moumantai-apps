@@ -1,0 +1,3 @@
+*.stackdump
+*_crash.log
+.DS_Store

@@ -1,0 +1,1 @@
+CREATE INDEX `cache_games_date_idx` ON `cache_games` (`date`);

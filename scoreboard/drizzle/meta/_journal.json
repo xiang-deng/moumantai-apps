@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1778220023299,
+      "tag": "0000_next_ultragirl",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1778398542453,
+      "tag": "0001_thin_centennial",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1782088887523,
+      "tag": "0002_acoustic_kat_farrell",
+      "breakpoints": true
+    }
+  ]
+}

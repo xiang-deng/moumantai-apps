@@ -1,0 +1,41 @@
+{
+  "name": "moumantai-examples",
+  "version": "1",
+  "apps": [
+    {
+      "id": "spend-tracker",
+      "version": "0.1.0",
+      "subdir": "spend-tracker",
+      "description": "Track daily expenses",
+      "moumantaiMinVersion": "0.1.0"
+    },
+    {
+      "id": "diet-tracker",
+      "version": "0.1.0",
+      "subdir": "diet-tracker",
+      "description": "Log meals; see today's calories, last 7 days, and daily goal progress",
+      "moumantaiMinVersion": "0.1.0"
+    },
+    {
+      "id": "todo",
+      "version": "0.1.0",
+      "subdir": "todo",
+      "description": "Track tasks — today, upcoming, inbox",
+      "moumantaiMinVersion": "0.1.0"
+    },
+    {
+      "id": "scoreboard",
+      "version": "0.1.0",
+      "subdir": "scoreboard",
+      "description": "Live game scores, schedules, and followed teams across NHL, NBA, NFL, MLB.",
+      "moumantaiMinVersion": "0.1.0"
+    },
+    {
+      "id": "zellij",
+      "version": "0.1.0",
+      "subdir": "zellij",
+      "description": "Read-only viewer for a local Zellij terminal multiplexer. Lists active panes, shows their viewport, and answers chat queries about pane state via the chat agent.",
+      "moumantaiMinVersion": "0.1.0"
+    }
+  ]
+}

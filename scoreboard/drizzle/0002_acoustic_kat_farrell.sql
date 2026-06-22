@@ -1,0 +1,1 @@
+ALTER TABLE `cache_games` ADD `round` text;
