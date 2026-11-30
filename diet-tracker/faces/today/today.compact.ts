@@ -1,13 +1,9 @@
-import { defineFace } from 'moumantai'
-import { scaffold, column, progressRing, hero, list, listItem, pathRef } from 'moumantai/ui'
-import { resolve } from './today.resolve.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column, progressRing, hero, list, listItem, emptyState, pathRef } from '@moumantai/app/ui'
+import { resolve } from './today.resolve.ts'
 
 /**
- * Compact (watch): ring hero + today's meal list.
- *
- * When no goal is set, the resolver returns percent_of_goal=100 so the arc
- * renders as a full circle rather than a broken arc; the "no goal set"
- * sublabel makes the meaning clear.
+ * Compact (watch): ring hero + today's meal list + empty state.
  */
 export default defineFace({
   id: 'today',
@@ -18,7 +14,7 @@ export default defineFace({
   resolve,
   components: [
     scaffold('root', { body: 'content' }),
-    column('content', ['ring_hero', 'meals_list'], { spacing: 8 }),
+    column('content', ['ring_hero', 'meals_list', 'empty_msg'], { spacing: 8 }),
     ...hero('ring_hero', progressRing('goal_ring', pathRef('/day/percent_of_goal'), 100, {
       label: pathRef('/day/total_display'),
       sublabel: pathRef('/day/goal_subtitle'),
@@ -27,6 +23,9 @@ export default defineFace({
     list('meals_list', '/meals', 'meal_row'),
     listItem('meal_row', pathRef('$.name'), {
       supporting: pathRef('$.calories_display'),
+    }),
+    ...emptyState('empty_msg', 'No meals yet', {
+      visible: pathRef('/day/is_empty'),
     }),
   ],
 })

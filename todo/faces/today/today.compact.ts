@@ -1,6 +1,6 @@
-import { defineFace } from 'moumantai'
-import { scaffold, column, text, progressRing, list, listItem, pathRef, hero } from 'moumantai/ui'
-import { resolve } from './today.resolve.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column, text, progressRing, list, listItem, emptyState, pathRef, hero } from '@moumantai/app/ui'
+import { resolve } from './today.resolve.ts'
 
 /**
  * Compact (watch): ring hero + sectioned task lists.
@@ -33,6 +33,7 @@ export default defineFace({
       'overdue_section',
       'today_section',
       'completed_section',
+      'empty_msg',
     ], { spacing: 8 }),
 
     ...hero('ring_hero', progressRing('today_ring', pathRef('/summary/percent_complete'), 100, {
@@ -69,5 +70,8 @@ export default defineFace({
       { typography: 'labelMedium' }),
     list('completed_list', '/completed_today_tasks', 'completed_row'),
     listItem('completed_row', pathRef('$.title')),
+    ...emptyState('empty_msg', 'All clear today', {
+      visible: pathRef('/summary/show_watch_empty'),
+    }),
   ],
 })

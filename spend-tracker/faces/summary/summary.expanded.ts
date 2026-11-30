@@ -1,31 +1,36 @@
-import { defineFace } from 'moumantai'
-import { scaffold, topBar, column } from 'moumantai/ui'
-import { resolve } from './summary.resolve.js'
-import { summaryBody } from './summary.parts.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, topBar, column, chip, emptyState, invokeTool, pathRef } from '@moumantai/app/ui'
+import { resolve, summaryParams, summaryViewToolDescription } from './summary.resolve.ts'
+import { summaryBody } from './summary.parts.ts'
 
-/** Expanded variant: TopBar + body (phone/tablet). */
+/** Expanded variant: TopBar + elevated KPI card + recent expenses (phone/tablet/web). */
 export default defineFace({
   id: 'summary',
   label: 'Summary',
   position: 0,
   kind: 'expanded',
-  params: {
-    month: {
-      type: 'string',
-      description: 'Month to summarize, format YYYY-MM (e.g. "2026-04"). Defaults to the current month.',
-    },
-    category: {
-      type: 'string',
-      description: 'Category id (e.g. "food", "transport") to filter by. Omit to include all categories.',
-    },
-  },
-  viewToolDescription:
-    'Show monthly spend summary on the Summary face. Pass `month` (YYYY-MM) to view a specific month, `category` (id) to filter by category. Omit either to use defaults (current month, all categories). Pass `{}` to reset to defaults.',
+  params: summaryParams,
+  viewToolDescription: summaryViewToolDescription,
   resolve,
   components: [
     scaffold('root', { body: 'content', top_bar: 'top' }),
     topBar('top', 'Spend Tracker'),
-    column('content', ['summary__total_label', 'summary__total_value', 'summary__recent_list'], { spacing: 16, padding: 16 }),
+    column('content', ['add_chip', 'summary__hero_card', 'summary__recent_list', 'empty_msg'], {
+      spacing: 16,
+      padding: 16,
+    }),
+    // Primary action at the top of the column — the framework's chat FAB owns
+    // the bottom-right corner. No `askAgent`: `add_expense` declares its own
+    // input schema, so a tap with nothing filled in comes back as
+    // `missing_inputs` and the client raises a modal for zero tokens.
+    chip('add_chip', 'Add expense', {
+      icon: 'add',
+      action: invokeTool('add_expense'),
+      tone: 'accent',
+    }),
     ...summaryBody('summary', {}),
+    ...emptyState('empty_msg', 'No expenses this month', {
+      visible: pathRef('/is_empty'),
+    }),
   ],
 })

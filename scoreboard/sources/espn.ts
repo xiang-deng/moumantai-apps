@@ -12,8 +12,8 @@
  * one-file change.
  */
 
-import type { HttpClient } from 'moumantai'
-import { type League, SPORT_BY_LEAGUE, SLUG_BY_LEAGUE } from '../leagues.js'
+import type { HttpClient } from '@moumantai/app'
+import { type League, SPORT_BY_LEAGUE, SLUG_BY_LEAGUE } from '../leagues.ts'
 
 // --- Types (typed cache rows; pure shape) -----------------------------------
 
@@ -78,7 +78,7 @@ export interface SummaryPayload {
 // --- League → URL path mapping ----------------------------------------------
 
 // `SPORT_BY_LEAGUE` / `SLUG_BY_LEAGUE` come from the league registry (leagues.ts).
-// For US sports slug === key; soccer differs (wc → fifa.world, mls → usa.1).
+// For US sports slug === key; soccer differs (epl → eng.1).
 
 const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports'
 
@@ -101,15 +101,19 @@ export interface DateWindow {
 
 /**
  * Fetch a scoreboard. With no arg → ESPN's current-day slate. With a `Date` →
- * that single day. With a `{from, to}` window → ESPN's `?dates=START-END`
- * ranged query (one request spanning multiple days). Dates are formatted in
- * UTC to match the resolver's date bucketing.
+ * that single day. With a `{from, to}` window → fetches single days centered
+ * on the window midpoint (`yesterday`, `today`, `tomorrow`) because ESPN's
+ * `/scoreboard` rejects multi-day `?dates=START-END` ranges with HTTP 400.
+ * Dates are formatted in UTC to match the resolver's date bucketing.
  */
 export async function fetchScoreboard(
   http: HttpClient,
   league: League,
   when?: Date | DateWindow,
 ): Promise<ScoreboardPayload> {
+  if (when && !(when instanceof Date)) {
+    return fetchWindowByDay(http, league, when)
+  }
   const url = scoreboardUrl(league, datesParam(when))
   const res = await http.fetch(url)
   if (!res.ok) {
@@ -117,6 +121,48 @@ export async function fetchScoreboard(
   }
   const body = (await res.json()) as EspnScoreboardResponse
   return parseScoreboard(body, league)
+}
+
+const DAY_MS = 86_400_000
+
+/**
+ * Fallback when ESPN rejects `?dates=START-END` with 400: fetch single days
+ * centered on the window midpoint (yesterday, today, tomorrow — 3 requests per
+ * league, well inside the 60 req/min upstream budget) and merge results.
+ */
+async function fetchWindowByDay(
+  http: HttpClient,
+  league: League,
+  window: DateWindow,
+): Promise<ScoreboardPayload> {
+  const midMs = Math.floor((window.from.getTime() + window.to.getTime()) / 2)
+  const offsets = [-1, 0, 1]
+  const days = offsets
+    .map((d) => new Date(midMs + d * DAY_MS))
+    .filter((d) => d.getTime() >= window.from.getTime() - DAY_MS && d.getTime() <= window.to.getTime() + DAY_MS)
+
+  const gamesById = new Map<string, ParsedGame>()
+  const teamsById = new Map<string, ParsedTeam>()
+  let succeeded = 0
+
+  await Promise.all(
+    days.map(async (day) => {
+      const res = await http.fetch(scoreboardUrl(league, formatDateYYYYMMDD(day)))
+      if (!res.ok) return
+      succeeded++
+      const parsed = parseScoreboard((await res.json()) as EspnScoreboardResponse, league)
+      for (const g of parsed.games) gamesById.set(g.id, g)
+      for (const t of parsed.teams) teamsById.set(t.id, t)
+    }),
+  )
+
+  if (succeeded === 0) {
+    throw new Error(`ESPN scoreboard ${league}: single-day fallback failed`)
+  }
+  return {
+    games: [...gamesById.values()],
+    teams: [...teamsById.values()],
+  }
 }
 
 /** Build the `?dates=` value: `YYYYMMDD` for a day, `YYYYMMDD-YYYYMMDD` for a window. */

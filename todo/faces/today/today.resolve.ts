@@ -1,8 +1,8 @@
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { and, asc, desc, eq, isNull, lt, sql } from 'drizzle-orm'
-import { tasks } from '../../schema.js'
-import { formatMonthDay, formatWeekdayLong, getTodayUtc } from '../../utils/dates.js'
-import { priorityRowFields, rankPriority } from '../../utils/priority.js'
+import { tasks } from '../../schema.ts'
+import { formatMonthDay, formatWeekdayLong, getTodayUtc } from '../../utils/dates.ts'
+import { priorityRowFields, rankPriority } from '../../utils/priority.ts'
 
 export type TodayParams = {
   /** 'all' (default) shows every pending priority; 'high' filters to high only.
@@ -47,10 +47,9 @@ function sortByPriority(rows: Row[]): Row[] {
   return [...rows].sort((a, b) => rankPriority(a.priority) - rankPriority(b.priority))
 }
 
-export function resolve({
-  db,
-  params,
-}: { db: BetterSQLite3Database; params: TodayParams }) {
+export const resolve: FaceResolve = (ctx) => {
+  const db = ctx.db
+  const params = ctx.params as TodayParams
   const today = getTodayUtc()
   const priorityFilter = params.priority_filter ?? 'all'
 
@@ -162,6 +161,8 @@ export function resolve({
       today_section_label: `Today · ${todayTasks.length}`,
       show_completed_section: completedTodayTasks.length > 0,
       completed_section_label: `Completed today · ${completedTodayTasks.length}`,
+      show_watch_empty:
+        overdueTasks.length === 0 && todayTasks.length === 0 && completedTodayTasks.length === 0,
       // Filter chip selected-state (pending sections only).
       filter_all_selected: priorityFilter === 'all',
       filter_high_selected: priorityFilter === 'high',

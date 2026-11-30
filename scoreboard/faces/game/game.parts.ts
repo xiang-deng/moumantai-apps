@@ -11,8 +11,8 @@
 import {
   text, image, column, row, card, list, chip,
   statusBadge, kpi, pathRef,
-} from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
+} from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
 
 export function gameBody(): ComponentDef[] {
   return [

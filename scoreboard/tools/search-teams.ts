@@ -1,32 +1,31 @@
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { and, eq, like, or } from 'drizzle-orm'
-import { cache_teams } from '../schema.js'
-import { LEAGUES } from '../context.js'
-import { LEAGUE_KEYS_PROMPT } from '../leagues.js'
+import { cache_teams } from '../schema.ts'
+import { LEAGUES, type LeagueKey } from '../context.ts'
+import { LEAGUE_KEYS_PROMPT } from '../leagues.ts'
 
 export default defineTool({
   name: 'search_teams',
   description: 'Search teams by name or abbreviation across leagues. Returns up to 10 matches. Use this to resolve a user-spoken team name to a team_id before calling follow_team or unfollow_team.',
-  parameters: {
-    query: { type: 'string', required: true, description: 'Team name or abbreviation, case-insensitive.' },
-    league: { type: 'string', description: `Optional league filter: ${LEAGUE_KEYS_PROMPT}.` },
-  },
-  execute: async ({ params, db }) => {
-    const query = String(params.query).trim().toLowerCase()
-    if (query.length === 0) return { result: { teams: [] } }
-    const league = typeof params.league === 'string' ? params.league.toLowerCase() : null
-    if (league && !(LEAGUES as readonly string[]).includes(league)) {
-      return { result: null, error: `Unknown league "${league}". Use one of: ${LEAGUES.join(', ')}.` }
-    }
-
+  // The league registry IS the enum: an unknown league is now refused by the
+  // schema (and shown to the model as a closed set) instead of by a hand-rolled
+  // `includes` check inside `execute`.
+  input: z.object({
+    query: z.string().trim().min(1).describe('Team name or abbreviation, case-insensitive.'),
+    league: z.enum(LEAGUES as [LeagueKey, ...LeagueKey[]]).optional()
+      .describe(`Optional league filter: ${LEAGUE_KEYS_PROMPT}.`),
+  }),
+  execute: async (ctx, args) => {
+    const query = args.query.toLowerCase()
     const wildcardQuery = `%${query}%`
     const baseFilter = or(
       like(cache_teams.name, wildcardQuery),
       like(cache_teams.short_name, wildcardQuery),
       like(cache_teams.abbreviation, wildcardQuery),
     )!
-    const filter = league ? and(baseFilter, eq(cache_teams.league, league)) : baseFilter
-    const rows = db.select().from(cache_teams).where(filter).limit(10).all()
+    const filter = args.league ? and(baseFilter, eq(cache_teams.league, args.league)) : baseFilter
+    const rows = ctx.db.select().from(cache_teams).where(filter).limit(10).all()
 
     return {
       result: {

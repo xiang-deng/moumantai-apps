@@ -9,8 +9,8 @@
 import {
   text, image, column, row, card, list, listItem, chip,
   emptyState, pathRef, invokeTool,
-} from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
+} from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
 
 export function followingBody(): ComponentDef[] {
   return [

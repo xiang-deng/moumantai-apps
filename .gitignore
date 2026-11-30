@@ -1,3 +1,8 @@
 *.stackdump
 *_crash.log
 .DS_Store
+
+# Each app is its own npm package; a local `npm install` (which is how an
+# author gets drizzle-kit for `npm run migrate-gen`) must not land in the repo.
+node_modules/
+package-lock.json

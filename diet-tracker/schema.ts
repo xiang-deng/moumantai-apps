@@ -1,6 +1,6 @@
 import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core'
 import { sql } from 'drizzle-orm'
-import { id, timestamps } from 'moumantai'
+import { id, timestamps } from '@moumantai/app'
 
 /** One row per logged meal. See design.md for the column justification. */
 export const meals = sqliteTable('meals', {

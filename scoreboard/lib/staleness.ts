@@ -6,7 +6,7 @@
  * or framework not yet wired).
  */
 
-import type { StalenessRecord } from 'moumantai'
+import type { StalenessRecord } from '@moumantai/app'
 
 export interface StalenessChip {
   label: string

@@ -1,20 +1,20 @@
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { eq } from 'drizzle-orm'
-import { meals } from '../schema.js'
+import { meals } from '../schema.ts'
 
 export default defineTool({
   name: 'delete_meal',
   description: 'Remove a meal by its id.',
-  parameters: {
-    id: { type: 'string', required: true, description: 'The meal row id (UUID)' },
-  },
-  execute: async ({ params, db }) => {
-    const id = params.id as string
-    const existing = db.select().from(meals).where(eq(meals.id, id)).get()
+  input: z.object({
+    id: z.string().describe('The meal row id (UUID)'),
+  }),
+  execute: async (ctx, args) => {
+    const existing = ctx.db.select().from(meals).where(eq(meals.id, args.id)).get()
     if (!existing) {
-      return { result: null, error: `Meal "${id}" not found` }
+      return { result: null, error: `Meal "${args.id}" not found` }
     }
-    db.delete(meals).where(eq(meals.id, id)).run()
-    return { result: { success: true, deleted: id } }
+    ctx.db.delete(meals).where(eq(meals.id, args.id)).run()
+    return { result: { success: true, deleted: args.id } }
   },
 })

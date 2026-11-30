@@ -1,7 +1,7 @@
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { and, asc, desc, isNull } from 'drizzle-orm'
-import { tasks } from '../../schema.js'
-import { priorityRowFields, rankPriority } from '../../utils/priority.js'
+import { tasks } from '../../schema.ts'
+import { priorityRowFields, rankPriority } from '../../utils/priority.ts'
 
 export type InboxParams = {
   /** 'all' (default) or 'high'. */
@@ -10,10 +10,9 @@ export type InboxParams = {
   sort?: 'priority' | 'newest'
 }
 
-export function resolve({
-  db,
-  params,
-}: { db: BetterSQLite3Database; params: InboxParams }) {
+export const resolve: FaceResolve = (ctx) => {
+  const db = ctx.db
+  const params = ctx.params as InboxParams
   const priorityFilter = params.priority_filter ?? 'all'
   const sort = params.sort ?? 'priority'
 

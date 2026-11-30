@@ -15,8 +15,8 @@
 import {
   text, column, row, card, chip,
   pathRef,
-} from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
+} from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
 
 // ---------------------------------------------------------------------------
 // Expanded body (phone/tablet)

@@ -7,10 +7,10 @@
  * `follow_team` / `unfollow_team` tools.
  */
 
-import { defineFace } from 'moumantai'
-import { scaffold, column } from 'moumantai/ui'
-import { resolve } from './following.resolve.js'
-import { followingCompactBody } from './following.parts.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column } from '@moumantai/app/ui'
+import { resolve } from './following.resolve.ts'
+import { followingCompactBody } from './following.parts.ts'
 
 const BODY_CHILDREN = ['teams_list', 'empty_state']
 

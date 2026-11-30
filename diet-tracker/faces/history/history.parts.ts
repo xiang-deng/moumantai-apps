@@ -1,5 +1,5 @@
-import { listItem, icon, pathRef } from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
+import { listItem, icon, pathRef } from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
 
 /**
  * Shared list-item template for the History face. Both variants render one list
@@ -7,7 +7,7 @@ import type { ComponentDef } from 'moumantai/ui'
  */
 export function historyItemTemplates(): ComponentDef[] {
   return [
-    listItem('day_row', pathRef('$.date'), {
+    listItem('day_row', pathRef('$.date_label'), {
       supporting: pathRef('$.total_display'),
       trailing_content: 'day_row_icon',
     }),

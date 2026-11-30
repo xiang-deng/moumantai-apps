@@ -1,5 +1,5 @@
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core'
-import { id, timestamps } from 'moumantai'
+import { id, timestamps } from '@moumantai/app'
 
 export const tasks = sqliteTable('tasks', {
   ...id(),

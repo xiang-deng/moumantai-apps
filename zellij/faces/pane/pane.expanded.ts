@@ -9,11 +9,11 @@
  * (faceId, params), so phone + watch viewing the same pane share one worker.
  */
 
-import { defineFace } from 'moumantai'
-import { scaffold, topBar, column, pathRef } from 'moumantai/ui'
-import { resolve } from './pane.resolve.js'
-import { paneBody } from './pane.parts.js'
-import paneCompact, { PANE_REFRESH } from './pane.compact.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, topBar, column, pathRef } from '@moumantai/app/ui'
+import { resolve } from './pane.resolve.ts'
+import { paneBody } from './pane.parts.ts'
+import paneCompact, { PANE_REFRESH } from './pane.compact.ts'
 
 const BODY_CHILDREN = [
   'header_row',

@@ -9,24 +9,25 @@
  * Cadence: any pane active → `2s`; all running quiet → `10s`; otherwise `60s`.
  */
 
-import { defineRefreshTask } from 'moumantai'
+import { defineRefreshTask } from '@moumantai/app'
 import { inArray } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 
-import { cache_panes } from '../schema.js'
-import { buildConflictUpdateColumns } from '../lib/drizzle-helpers.js'
+import { cache_panes } from '../schema.ts'
+import { buildConflictUpdateColumns } from '../lib/drizzle-helpers.ts'
+import { appRefreshContext, zellijBinary } from '../lib/refresh-ctx.ts'
 import {
   listSessions,
   listPanesJson,
   dumpScreen,
   ZellijNotInstalledError,
   type ZellijCliOptions,
-} from '../lib/zellij-cli.js'
-import { parseListPanes, type ParsedPane } from '../lib/parse-list-panes.js'
+} from '../lib/zellij-cli.ts'
+import { parseListPanes, type ParsedPane } from '../lib/parse-list-panes.ts'
 import {
   capViewport, hashViewport, extractTailLine, countLines,
   emptyRateWindow, recordSample, computeRate, type RateWindow,
-} from '../lib/viewport.js'
+} from '../lib/viewport.ts'
 
 /** 2 consecutive missed polls before deletion — debounces transient zellij hiccups. */
 const PRUNE_DEBOUNCE_TICKS = 2
@@ -263,11 +264,11 @@ export default defineRefreshTask({
   every: '10s',
   // mountedOnly default = true; warmup default = true. So on first app open
   // we fire one tick immediately and start the regular cadence.
-  run: async (ctx) => {
-    const config = (ctx.config ?? {}) as { zellij_binary?: string }
+  run: async (raw) => {
+    const ctx = appRefreshContext(raw)
     const result = await runRefreshPanes({
       db: ctx.db,
-      config: { zellij_binary: config.zellij_binary ?? 'zellij' },
+      config: { zellij_binary: zellijBinary(ctx.settings) },
     })
     return result.fingerprint
       ? { nextRun: result.nextRun, fingerprint: result.fingerprint }

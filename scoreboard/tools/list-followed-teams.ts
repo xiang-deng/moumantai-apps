@@ -1,13 +1,14 @@
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { eq } from 'drizzle-orm'
-import { followed_teams, cache_teams } from '../schema.js'
+import { followed_teams, cache_teams } from '../schema.ts'
 
 export default defineTool({
   name: 'list_followed_teams',
   description: 'List all teams the user is currently following, with their league + record.',
-  parameters: {},
-  execute: async ({ db }) => {
-    const rows = db
+  input: z.object({}),
+  execute: async (ctx) => {
+    const rows = ctx.db
       .select({
         id: cache_teams.id,
         name: cache_teams.name,

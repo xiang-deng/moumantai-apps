@@ -11,10 +11,10 @@
  * (list + empty_msg) is well within the compact-discipline ceiling.
  */
 
-import { defineFace } from 'moumantai'
-import { scaffold, column } from 'moumantai/ui'
-import { resolve } from './dashboard.resolve.js'
-import { dashboardCompactList } from './dashboard.parts.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column } from '@moumantai/app/ui'
+import { resolve } from './dashboard.resolve.ts'
+import { dashboardCompactList } from './dashboard.parts.ts'
 
 export default defineFace({
   id: 'dashboard',

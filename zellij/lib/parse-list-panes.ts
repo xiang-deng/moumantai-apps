@@ -10,7 +10,7 @@
  * Panes with no usable `id` are dropped (we can't address them).
  */
 
-import type { RawZellijPane } from './zellij-cli.js'
+import type { RawZellijPane } from './zellij-cli.ts'
 
 export interface ParsedPane {
   /** zellij pane id, in whatever form list-panes returned (e.g. 'terminal_5' or '5'). */

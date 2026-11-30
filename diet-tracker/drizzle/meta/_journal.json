@@ -8,6 +8,13 @@
       "when": 1776411327509,
       "tag": "0000_milky_avengers",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1788761016695,
+      "tag": "0001_groovy_leopardon",
+      "breakpoints": true
     }
   ]
 }

@@ -7,17 +7,17 @@
  * Cadence: 5s when live, 30s otherwise.
  */
 
-import { defineFace } from 'moumantai'
-import type { RefreshContext } from 'moumantai'
-import { scaffold, column, hero } from 'moumantai/ui'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column, hero } from '@moumantai/app/ui'
 import { BodyKind } from '@moumantai/protocol/generated/moumantai/v1'
 import { eq } from 'drizzle-orm'
-import { resolve } from './game.resolve.js'
-import { gameCompactHero } from './game.parts.js'
-import { runRefreshGameDetail } from '../../lib/refresh-game-detail.js'
-import { LEAGUES, type ScoreboardContext } from '../../context.js'
-import { LEAGUE_KEYS_PROMPT } from '../../leagues.js'
-import { cache_games } from '../../schema.js'
+import { resolve } from './game.resolve.ts'
+import { gameCompactHero } from './game.parts.ts'
+import { runRefreshGameDetail } from '../../lib/refresh-game-detail.ts'
+import { appRefreshContext } from '../../lib/refresh-ctx.ts'
+import { LEAGUES, type ScoreboardContext } from '../../context.ts'
+import { LEAGUE_KEYS_PROMPT } from '../../leagues.ts'
+import { cache_games } from '../../schema.ts'
 
 const LEAGUE_SET = new Set<string>(LEAGUES)
 
@@ -48,7 +48,9 @@ export default defineFace({
   resolve,
   refresh: {
     every: '30s',
-    run: async (ctx: RefreshContext) => {
+    run: async (raw) => {
+      const ctx = appRefreshContext(raw)
+      if (!ctx.http) return {}
       const params = (ctx.params ?? {}) as { game_id?: string; league?: string }
       const gameId = params.game_id
       if (!gameId) return {}

@@ -12,14 +12,15 @@
  * pregame=5m, today=15m, done=1h, idle=2h.
  */
 
-import { defineRefreshTask, type HttpClient } from 'moumantai'
+import { defineRefreshTask, type HttpClient } from '@moumantai/app'
 import { inArray, lt, sql } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { createHash } from 'node:crypto'
-import { fetchScoreboard, type DateWindow, type League, type ParsedTeam, type ParsedGame } from '../sources/espn.js'
-import { LEAGUES, NAV_WINDOW_DAYS } from '../context.js'
-import { cache_games, cache_teams, cache_game_detail } from '../schema.js'
-import { buildConflictUpdateColumns } from '../lib/drizzle-helpers.js'
+import { fetchScoreboard, type DateWindow, type League, type ParsedTeam, type ParsedGame } from '../sources/espn.ts'
+import { LEAGUES, NAV_WINDOW_DAYS } from '../context.ts'
+import { cache_games, cache_teams, cache_game_detail } from '../schema.ts'
+import { buildConflictUpdateColumns } from '../lib/drizzle-helpers.ts'
+import { appRefreshContext, type CacheAsset } from '../lib/refresh-ctx.ts'
 
 /** Days of historical games to keep in cache_games. Older rows are pruned
  *  at the top of every refresh tick to bound long-uptime DB growth. */
@@ -33,7 +34,7 @@ const FETCH_PAD_DAYS = 1
 export interface RunRefreshGamesOptions {
   db: BetterSQLite3Database
   http: HttpClient
-  cacheAsset: (url: string) => Promise<string>
+  cacheAsset?: CacheAsset
   leagues?: readonly League[]
   /** When set, used as "now" for window + nextRun thresholds (testing). */
   nowMs?: number
@@ -139,7 +140,7 @@ function pruneOldGames(db: BetterSQLite3Database, nowMs: number): void {
 
 async function upsertTeams(
   db: BetterSQLite3Database,
-  cacheAsset: (url: string) => Promise<string>,
+  cacheAsset: CacheAsset | undefined,
   teams: ParsedTeam[],
   fetchedAt: number,
 ): Promise<void> {
@@ -152,32 +153,33 @@ async function upsertTeams(
     .all()
   const existingLogos = new Map(existing.map((r) => [r.id, r.logo_url]))
 
-  const rows: Array<typeof cache_teams.$inferInsert> = []
-  for (const t of teams) {
-    let logo_url: string | null = null
-    const cached = existingLogos.get(t.id)
-    if (cached && cached.startsWith('/apps/scoreboard/assets/')) {
-      logo_url = cached
-    } else if (t.remote_logo_url) {
-      try {
-        logo_url = await cacheAsset(t.remote_logo_url)
-      } catch {
-        logo_url = null  // non-fatal; persist without logo
+  const rows: Array<typeof cache_teams.$inferInsert> = await Promise.all(
+    teams.map(async (t) => {
+      let logo_url: string | null = null
+      const cached = existingLogos.get(t.id)
+      if (cached && cached.startsWith('/apps/scoreboard/assets/')) {
+        logo_url = cached
+      } else if (t.remote_logo_url && cacheAsset) {
+        try {
+          logo_url = await cacheAsset(t.remote_logo_url)
+        } catch {
+          logo_url = null  // non-fatal; persist without logo
+        }
       }
-    }
-    rows.push({
-      id: t.id,
-      league: t.league,
-      name: t.name,
-      abbreviation: t.abbreviation,
-      short_name: t.short_name,
-      logo_url,
-      primary_color: t.primary_color,
-      secondary_color: t.secondary_color,
-      record: t.record,
-      fetched_at: fetchedAt,
-    })
-  }
+      return {
+        id: t.id,
+        league: t.league,
+        name: t.name,
+        abbreviation: t.abbreviation,
+        short_name: t.short_name,
+        logo_url,
+        primary_color: t.primary_color,
+        secondary_color: t.secondary_color,
+        record: t.record,
+        fetched_at: fetchedAt,
+      }
+    }),
+  )
 
   db.insert(cache_teams)
     .values(rows)
@@ -282,7 +284,10 @@ export default defineRefreshTask({
   mountedOnly: true,
   // warmup fires one tick on first mount — ensures data is present before
   // the first resolver call (no empty-cache flash).
-  run: async ({ db, http, cacheAsset }) => {
+  run: async (ctx) => {
+    const { db, http, cacheAsset } = appRefreshContext(ctx)
+    // No `http` grant, nothing to fetch: the cache keeps serving what it has.
+    if (!http) return {}
     const result = await runRefreshGames({ db, http, cacheAsset })
     return { nextRun: result.nextRun, fingerprint: result.fingerprint }
   },

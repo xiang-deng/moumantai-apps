@@ -1,7 +1,7 @@
-import { defineFace } from 'moumantai'
-import { scaffold, topBar, column, chip, invokeTool } from 'moumantai/ui'
-import { resolve } from './today.resolve.js'
-import { todayBody } from './today.parts.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, topBar, column, chip, invokeTool } from '@moumantai/app/ui'
+import { resolve } from './today.resolve.ts'
+import { todayBody } from './today.parts.ts'
 
 /** Expanded variant: phone. TopBar "Today"; hero ring (180dp) wrapped in a
  * Box that overlays a status pill (pill_live "OVER GOAL" or card_pill
@@ -18,12 +18,14 @@ export default defineFace({
     topBar('top', 'Today'),
     column(
       'content',
-      ['log_meal_chip', 'goal_box', 'meal_count_line', 'meal_count_label', 'meal_list'],
+      ['log_meal_chip', 'goal_box', 'meal_summary_line', 'meal_list', 'empty_msg'],
       { spacing: 16, padding: 16 },
     ),
     chip('log_meal_chip', 'Log meal', {
+      icon: 'add',
+      tone: 'accent',
       action: invokeTool('add_meal', undefined, {
-        escalationPrompt: 'What did you eat? Include calories and meal type (breakfast / lunch / dinner / snack).',
+        askAgent: 'What did you eat? Include calories and meal type (breakfast / lunch / dinner / snack).',
       }),
     }),
     ...todayBody(180, true),

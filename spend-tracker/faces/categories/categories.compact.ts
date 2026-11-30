@@ -1,10 +1,9 @@
-import { defineFace } from 'moumantai'
-import { scaffold, column, list, listItem, emptyState, pathRef } from 'moumantai/ui'
-import { resolve } from './categories.resolve.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column, list, listItem, emptyState, pathRef } from '@moumantai/app/ui'
+import { resolve } from './categories.resolve.ts'
 
-/** Compact (watch + HMI): plain list rows — no hero box. The resolver
- * places the top category in `/top`, not `/rows`, so the compact list
- * starts from the second category. */
+/** Compact (watch + HMI): plain list rows for ALL categories (including #1)
+ * with dollar total and percentage share. */
 export default defineFace({
   id: 'categories',
   label: 'Categories',
@@ -15,9 +14,9 @@ export default defineFace({
   components: [
     scaffold('root', { body: 'content' }),
     column('content', ['cat_list', 'empty_msg'], { spacing: 4 }),
-    list('cat_list', '/rows', 'cat_row'),
+    list('cat_list', '/all_rows', 'cat_row'),
     listItem('cat_row', pathRef('$.category'), {
-      supporting: pathRef('$.amount_display'),
+      supporting: pathRef('$.supporting_display'),
     }),
     ...emptyState('empty_msg', 'No expenses yet', { visible: pathRef('/is_empty') }),
   ],

@@ -2,11 +2,11 @@
  * Game face — expanded variant (phone/tablet/web): adds a TopBar.
  */
 
-import { defineFace } from 'moumantai'
-import { scaffold, topBar, column, pathRef } from 'moumantai/ui'
-import { resolve } from './game.resolve.js'
-import { gameBody } from './game.parts.js'
-import gameDefault from './game.compact.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, topBar, column, pathRef } from '@moumantai/app/ui'
+import { resolve } from './game.resolve.ts'
+import { gameBody } from './game.parts.ts'
+import gameDefault from './game.compact.ts'
 
 const BODY_CHILDREN = [
   'status_row',

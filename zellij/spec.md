@@ -39,12 +39,12 @@ One table: `cache_panes` (see `schema.ts`).
 
 ## Dependencies
 
-- **Zellij CLI** on PATH (or configured via `zellij_binary` in
-  `~/.moumantai/apps/zellij/config.json`). Verified compatible with the
+- **Zellij CLI** on PATH (or pointed at by this app's `zellij_binary`
+  setting). Verified compatible with the
   `--short` / `--json` / `--pane-id` flags as of zellij 0.43+.
 - Node.js `child_process.execFile` (no shell, no shell injection risk).
 - Drizzle ORM `better-sqlite3` (provided by the framework).
-- `'moumantai'` SDK + `'moumantai/ui'` components (provided by the workspace).
+- `'@moumantai/app'` SDK + `'@moumantai/app/ui'` components.
 
 ## Constraints
 
@@ -68,7 +68,7 @@ Happy path on a Linux host with zellij installed:
 
 ```bash
 # 1. Install the plugin app
-task server:cli -- app install ./apps/zellij
+moumantai app link ./zellij
 
 # 2. Start zellij with a few representative panes
 zellij

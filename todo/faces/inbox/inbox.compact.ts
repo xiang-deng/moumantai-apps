@@ -1,6 +1,6 @@
-import { defineFace } from 'moumantai'
-import { scaffold, column, list, listItem, pathRef, invokeTool, emptyState } from 'moumantai/ui'
-import { resolve } from './inbox.resolve.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column, list, listItem, pathRef, invokeTool, emptyState } from '@moumantai/app/ui'
+import { resolve } from './inbox.resolve.ts'
 
 // Watch list face: list of unscheduled tasks. Bare listItem rows
 // (title + priority_label supporting). No section headers — flat queue.

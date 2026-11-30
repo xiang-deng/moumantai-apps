@@ -1,8 +1,8 @@
 import {
   text, list, card, row, column, checkBox, chip,
   pathRef, invokeTool,
-} from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
+} from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
 
 /**
  * Phone-only stat line: "3 to do · 1 overdue · 2 done today".

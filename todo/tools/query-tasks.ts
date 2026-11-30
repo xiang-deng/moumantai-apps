@@ -1,26 +1,23 @@
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { asc, desc, isNull, isNotNull, and, eq, gte, lte } from 'drizzle-orm'
-import { tasks } from '../schema.js'
-
-const VALID_FILTERS = ['today', 'upcoming', 'inbox', 'completed', 'all'] as const
+import { tasks } from '../schema.ts'
 
 export default defineTool({
   name: 'query_tasks',
   description:
     'List tasks. filter: today | upcoming | inbox | completed | all (default all). limit: default 20.',
-  parameters: {
-    filter: { type: 'string', description: "One of 'today','upcoming','inbox','completed','all'" },
-    limit: { type: 'number', description: 'Max results (default 20)' },
-  },
-  execute: async ({ params, db }) => {
-    const filter = ((params.filter as string | undefined) ?? 'all') as typeof VALID_FILTERS[number]
-    if (!VALID_FILTERS.includes(filter)) {
-      return { result: null, error: `filter must be one of ${VALID_FILTERS.join(', ')}` }
-    }
-    const limit = (params.limit as number | undefined) ?? 20
+  input: z.object({
+    filter: z.enum(['today', 'upcoming', 'inbox', 'completed', 'all']).optional()
+      .describe("One of 'today','upcoming','inbox','completed','all' (default all)"),
+    limit: z.number().int().positive().optional().describe('Max results (default 20)'),
+  }),
+  execute: async (ctx, args) => {
+    const filter = args.filter ?? 'all'
+    const limit = args.limit ?? 20
     const today = new Date().toISOString().slice(0, 10)
 
-    let q = db.select().from(tasks).$dynamic()
+    let q = ctx.db.select().from(tasks).$dynamic()
     switch (filter) {
       case 'today':
         q = q.where(and(isNull(tasks.completed_at), eq(tasks.due_date, today)))

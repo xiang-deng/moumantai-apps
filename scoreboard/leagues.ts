@@ -15,22 +15,21 @@
  */
 
 export interface LeagueSource {
-  /** Display label, e.g. "World Cup". */
+  /** Display label, e.g. "NBA" or "EPL". */
   label: string
   /** ESPN sport path segment, e.g. "soccer". Also the team-id prefix. */
   sport: string
-  /** ESPN league slug path segment, e.g. "fifa.world". */
+  /** ESPN league slug path segment, e.g. "eng.1". */
   slug: string
 }
 
 /** Canonical league set. Key order is the chip order shown in faces. */
 export const LEAGUE_REGISTRY = {
-  nhl: { label: 'NHL', sport: 'hockey', slug: 'nhl' },
   nba: { label: 'NBA', sport: 'basketball', slug: 'nba' },
   nfl: { label: 'NFL', sport: 'football', slug: 'nfl' },
+  nhl: { label: 'NHL', sport: 'hockey', slug: 'nhl' },
   mlb: { label: 'MLB', sport: 'baseball', slug: 'mlb' },
-  wc: { label: 'World Cup', sport: 'soccer', slug: 'fifa.world' },
-  mls: { label: 'MLS', sport: 'soccer', slug: 'usa.1' },
+  epl: { label: 'EPL', sport: 'soccer', slug: 'eng.1' },
 } as const satisfies Record<string, LeagueSource>
 
 export type LeagueKey = keyof typeof LEAGUE_REGISTRY
@@ -54,5 +53,5 @@ export const SLUG_BY_LEAGUE = Object.fromEntries(
   LEAGUES.map((k) => [k, LEAGUE_REGISTRY[k].slug]),
 ) as Record<LeagueKey, string>
 
-/** "nhl | nba | nfl | mlb | wc | mls" — for LLM-facing tool/param descriptions. */
+/** "nba | nfl | nhl | mlb | epl" — for LLM-facing tool/param descriptions. */
 export const LEAGUE_KEYS_PROMPT = LEAGUES.join(' | ')

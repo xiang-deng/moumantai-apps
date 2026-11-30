@@ -33,7 +33,7 @@ function opts(o: ZellijCliOptions = {}): Required<ZellijCliOptions> {
 
 export class ZellijNotInstalledError extends Error {
   constructor(binary: string) {
-    super(`zellij binary not found: ${binary}. Install zellij or set zellij_binary in this app's config.json.`)
+    super(`zellij binary not found: ${binary}. Install zellij or set this app's zellij_binary setting.`)
     this.name = 'ZellijNotInstalledError'
   }
 }

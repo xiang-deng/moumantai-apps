@@ -6,10 +6,10 @@
  * same trick scoreboard uses.
  */
 
-import { defineFace } from 'moumantai'
-import { scaffold, topBar, column } from 'moumantai/ui'
-import { resolve } from './dashboard.resolve.js'
-import { dashboardBody } from './dashboard.parts.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, topBar, column } from '@moumantai/app/ui'
+import { resolve } from './dashboard.resolve.ts'
+import { dashboardBody } from './dashboard.parts.ts'
 
 const BODY_CHILDREN = [
   'failed_section',

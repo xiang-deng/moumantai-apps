@@ -9,13 +9,13 @@
  * passed through from the scoreboard's `view_game` action).
  */
 
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { eq } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/sqlite-core'
-import type { StalenessRecord } from 'moumantai'
-import { cache_games, cache_teams, cache_game_detail } from '../../schema.js'
-import { LEAGUE_LABEL, type LeagueKey } from '../../context.js'
-import { stalenessChip } from '../../lib/staleness.js'
+import type { StalenessRecord } from '@moumantai/app'
+import { cache_games, cache_teams, cache_game_detail } from '../../schema.ts'
+import { LEAGUE_LABEL, type LeagueKey } from '../../context.ts'
+import { stalenessChip } from '../../lib/staleness.ts'
 
 export type GameParams = {
   game_id?: string
@@ -39,16 +39,10 @@ interface StatRow {
   home: string
 }
 
-export function resolve({
-  db,
-  params,
-  selfStaleness,
-}: {
-  db: BetterSQLite3Database
-  params: GameParams
-  staleness?: (taskId: string) => StalenessRecord
-  selfStaleness?: () => StalenessRecord | null
-}) {
+export const resolve: FaceResolve = (ctx) => {
+  const db = ctx.db
+  const params = ctx.params as GameParams
+  const selfStaleness = ctx.selfStaleness
   const gameId = params.game_id ?? ''
 
   if (!gameId) return emptyState('Pass `game_id` to view a game.', selfStaleness, params)

@@ -11,16 +11,15 @@
  *   - `league`:    registry key; defaults to context default_league.
  */
 
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { and, asc, eq, type SQL } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/sqlite-core'
-import type { StalenessRecord } from 'moumantai'
-import { cache_games, cache_teams, followed_teams } from '../../schema.js'
+import { cache_games, cache_teams, followed_teams } from '../../schema.ts'
 import {
   LEAGUES, LEAGUE_LABEL, NAV_WINDOW_DAYS,
   type LeagueKey, type ScoreboardContext,
-} from '../../context.js'
-import { stalenessChip } from '../../lib/staleness.js'
+} from '../../context.ts'
+import { stalenessChip } from '../../lib/staleness.ts'
 
 export type ScoreboardParams = {
   dayOffset?: number
@@ -51,18 +50,11 @@ interface GameCard {
   start_time: string
 }
 
-export function resolve({
-  db,
-  params,
-  staleness,
-  context,
-}: {
-  db: BetterSQLite3Database
-  params: ScoreboardParams
-  staleness?: (taskId: string) => StalenessRecord
-  context?: Record<string, unknown>
-}) {
-  const ctx = (context ?? {}) as Partial<ScoreboardContext>
+export const resolve: FaceResolve = (deps) => {
+  const db = deps.db
+  const params = deps.params as ScoreboardParams
+  const staleness = deps.staleness
+  const ctx = (deps.context ?? {}) as Partial<ScoreboardContext>
   const offset = normalizeOffset(params.dayOffset)
   const league = normalizeLeague(params.league, ctx.default_league)
   const now = new Date()

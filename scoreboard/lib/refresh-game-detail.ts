@@ -9,17 +9,18 @@
  */
 
 import { inArray } from 'drizzle-orm'
-import type { HttpClient } from 'moumantai'
+import type { HttpClient } from '@moumantai/app'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { createHash } from 'node:crypto'
-import { fetchGameDetail, type League } from '../sources/espn.js'
-import { cache_games, cache_teams, cache_game_detail } from '../schema.js'
-import { buildConflictUpdateColumns } from './drizzle-helpers.js'
+import { fetchGameDetail, type League } from '../sources/espn.ts'
+import { cache_games, cache_teams, cache_game_detail } from '../schema.ts'
+import { buildConflictUpdateColumns } from './drizzle-helpers.ts'
+import type { CacheAsset } from './refresh-ctx.ts'
 
 export interface RunRefreshGameDetailOptions {
   db: BetterSQLite3Database
   http: HttpClient
-  cacheAsset: (url: string) => Promise<string>
+  cacheAsset?: CacheAsset
   league: League
   gameId: string
   nowMs?: number
@@ -50,7 +51,7 @@ export async function runRefreshGameDetail(opts: RunRefreshGameDetailOptions): P
       const cached = existingLogos.get(t.id)
       if (cached && cached.startsWith('/apps/scoreboard/assets/')) {
         logo_url = cached
-      } else if (t.remote_logo_url) {
+      } else if (t.remote_logo_url && opts.cacheAsset) {
         try { logo_url = await opts.cacheAsset(t.remote_logo_url) } catch { logo_url = null }
       }
       teamRows.push({

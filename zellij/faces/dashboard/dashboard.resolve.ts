@@ -9,15 +9,15 @@
  * the view, the framework auto-refreshes after each `refresh_panes` tick.
  */
 
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { asc } from 'drizzle-orm'
 
-import { cache_panes } from '../../schema.js'
+import { cache_panes } from '../../schema.ts'
 import {
   assignSection, formatRuntimeOrExit, STATUS_PILL, STATUS_ICON, STATUS_COLOR, SECTION_TITLE,
   type Section,
-} from '../../lib/status.js'
-import { deriveHeader, ellipsizeHead, ellipsizeTail } from '../../lib/command-display.js'
+} from '../../lib/status.ts'
+import { deriveHeader, ellipsizeHead, ellipsizeTail } from '../../lib/command-display.ts'
 
 /** Max chars before ellipsis. Tuned so most card content fits on one visual line at typical phone/web widths. */
 const COMMAND_MAX = 50
@@ -54,13 +54,8 @@ const PRIORITY: Record<'failed' | 'active' | 'quiet' | 'done', number> = {
   done: 3,
 }
 
-export function resolve({
-  db,
-}: {
-  db: BetterSQLite3Database
-  params?: Record<string, unknown>
-  context?: Record<string, unknown>
-}) {
+export const resolve: FaceResolve = (ctx) => {
+  const db = ctx.db
   const nowSec = Math.floor(Date.now() / 1000)
 
   const rows = db

@@ -1,9 +1,9 @@
-import { defineFace } from 'moumantai'
+import { defineFace } from '@moumantai/app'
 import {
   scaffold, column, list, listItem, pathRef, invokeTool,
   sectionHeader, emptyState,
-} from 'moumantai/ui'
-import { resolve } from './upcoming.resolve.js'
+} from '@moumantai/app/ui'
+import { resolve } from './upcoming.resolve.ts'
 
 // Watch list face: pending tasks in the upcoming window, with a date-range
 // header pinned at the top so the user knows the slice without a TopBar.

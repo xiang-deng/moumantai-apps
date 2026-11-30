@@ -1,0 +1,30 @@
+{
+  "name": "@moumantai-apps/todo",
+  "version": "0.2.0",
+  "description": "Track tasks — today, upcoming, inbox",
+  "license": "MIT",
+  "type": "module",
+  "moumantai": {
+    "id": "todo",
+    "displayName": "Todo",
+    "description": "Track tasks — today, upcoming, inbox",
+    "icon": "check_circle",
+    "color": "#3F51B5",
+    "entry": "./index.ts",
+    "capabilities": [],
+    "sdk": "^0.2.0",
+    "settingsVersion": 0
+  },
+  "scripts": {
+    "migrate-gen": "moumantai app migrate-gen ."
+  },
+  "dependencies": {
+    "@moumantai/app": "^0.2.0",
+    "drizzle-orm": "^0.45.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.6.0"
+  }
+}

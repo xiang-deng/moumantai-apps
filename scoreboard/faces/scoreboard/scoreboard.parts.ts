@@ -17,9 +17,9 @@
 import {
   text, image, column, row, card, list, chip, button,
   pathRef, invokeTool,
-} from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
-import { LEAGUES, LEAGUE_LABEL } from '../../context.js'
+} from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
+import { LEAGUES, LEAGUE_LABEL } from '../../context.ts'
 
 export interface ScoreboardBodyOptions {
   /**

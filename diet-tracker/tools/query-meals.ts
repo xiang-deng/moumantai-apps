@@ -1,26 +1,28 @@
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { desc, eq, gte } from 'drizzle-orm'
-import { meals } from '../schema.js'
+import { meals } from '../schema.ts'
 
 export default defineTool({
   name: 'query_meals',
   description: 'List meals, newest first. Optionally filter by meal type or restrict to the last N days.',
-  parameters: {
-    meal_type: { type: 'string', description: "'breakfast'|'lunch'|'dinner'|'snack' — optional filter" },
-    days_back: { type: 'number', description: 'Limit to meals eaten within the last N days (e.g. 7)' },
-    limit: { type: 'number', description: 'Max rows to return (default 50)' },
-  },
-  execute: async ({ params, db }) => {
-    const limit = (params.limit as number | undefined) ?? 50
+  input: z.object({
+    meal_type: z.enum(['breakfast', 'lunch', 'dinner', 'snack']).optional()
+      .describe("'breakfast'|'lunch'|'dinner'|'snack' — optional filter"),
+    days_back: z.number().positive().optional()
+      .describe('Limit to meals eaten within the last N days (e.g. 7)'),
+    limit: z.number().int().positive().optional().describe('Max rows to return (default 50)'),
+  }),
+  execute: async (ctx, args) => {
+    const limit = args.limit ?? 50
 
-    let q = db.select().from(meals).orderBy(desc(meals.eaten_at)).$dynamic()
+    let q = ctx.db.select().from(meals).orderBy(desc(meals.eaten_at)).$dynamic()
 
-    if (params.meal_type) {
-      q = q.where(eq(meals.meal_type, params.meal_type as string))
+    if (args.meal_type) {
+      q = q.where(eq(meals.meal_type, args.meal_type))
     }
-    if (params.days_back != null) {
-      const days = params.days_back as number
-      const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString()
+    if (args.days_back != null) {
+      const cutoff = new Date(Date.now() - args.days_back * 24 * 60 * 60 * 1000).toISOString()
       q = q.where(gte(meals.eaten_at, cutoff))
     }
 

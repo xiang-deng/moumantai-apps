@@ -1,8 +1,8 @@
 import {
   text, list, card, row, column, checkBox, chip,
   pathRef, invokeTool,
-} from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
+} from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
 
 /**
  * Phone row template for Upcoming. Each row is a small column whose first

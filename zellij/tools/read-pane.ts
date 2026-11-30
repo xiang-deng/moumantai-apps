@@ -7,9 +7,10 @@
  * parsing or pattern matching.
  */
 
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { eq } from 'drizzle-orm'
-import { cache_panes } from '../schema.js'
+import { cache_panes } from '../schema.ts'
 
 export default defineTool({
   name: 'read_pane',
@@ -17,25 +18,18 @@ export default defineTool({
     'Return the cached viewport text (~50 lines, plain text) of a single ' +
     'zellij pane, plus its metadata. Use the pane_key returned by list_panes. ' +
     'Reads from cache; for fresh data call refresh_panes first.',
-  parameters: {
-    pane_key: {
-      type: 'string',
-      required: true,
-      description: 'Pane key in the form `session_name:pane_id` (returned by list_panes).',
-    },
-  },
-  execute: async ({ params, db }) => {
-    const pane_key = typeof params.pane_key === 'string' ? params.pane_key : ''
-    if (!pane_key) {
-      return { result: null, error: 'pane_key is required' }
-    }
-    const row = db
+  input: z.object({
+    pane_key: z.string().min(1)
+      .describe('Pane key in the form `session_name:pane_id` (returned by list_panes).'),
+  }),
+  execute: async (ctx, args) => {
+    const row = ctx.db
       .select()
       .from(cache_panes)
-      .where(eq(cache_panes.pane_key, pane_key))
+      .where(eq(cache_panes.pane_key, args.pane_key))
       .get()
     if (!row) {
-      return { result: null, error: `No pane found for pane_key=${pane_key}. It may have been closed.` }
+      return { result: null, error: `No pane found for pane_key=${args.pane_key}. It may have been closed.` }
     }
     return {
       result: {

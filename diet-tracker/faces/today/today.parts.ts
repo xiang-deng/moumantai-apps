@@ -1,5 +1,5 @@
-import { text, progressRing, list, listItem, card, box, pathRef } from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
+import { text, progressRing, list, listItem, card, box, emptyState, pathRef } from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
 
 /**
  * Shared components for the Today face. `label`/`sublabel` render inside the ring.
@@ -15,14 +15,19 @@ export function todayBody(size = 180, withOverlay = false): ComponentDef[] {
     size,
   })
   const tail: ComponentDef[] = [
-    text('meal_count_line', pathRef('/day/meal_count'), { typography: 'titleMedium' }),
-    text('meal_count_label', 'meals logged today', { typography: 'labelSmall' }),
+    text('meal_summary_line', pathRef('/day/summary_line'), {
+      typography: 'titleMedium',
+      text_align: 'center',
+    }),
     list('meal_list', '/meals', 'meal_row'),
     listItem('meal_row', pathRef('$.name'), {
-      supporting: pathRef('$.meal_type'),
+      supporting: pathRef('$.meal_type_display'),
       trailing_content: 'meal_row_kcal',
     }),
-    text('meal_row_kcal', pathRef('$.calories_display')),
+    text('meal_row_kcal', pathRef('$.calories_display'), { typography: 'titleMedium' }),
+    ...emptyState('empty_msg', 'No meals logged today', {
+      visible: pathRef('/day/is_empty'),
+    }),
   ]
   if (!withOverlay) return [ring, ...tail]
 

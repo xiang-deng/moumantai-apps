@@ -1,7 +1,7 @@
-import { defineFace } from 'moumantai'
-import { scaffold, topBar, column, textField, button, invokeTool, pathRef } from 'moumantai/ui'
-import { resolve } from './goals.resolve.js'
-import { goalsBody } from './goals.parts.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, topBar, column, textField, button, invokeTool, pathRef } from '@moumantai/app/ui'
+import { resolve } from './goals.resolve.ts'
+import { goalsBody } from './goals.parts.ts'
 
 /** Expanded variant: phone. TopBar "Goals", current goal + input + Save (fires set_daily_goal directly). */
 export default defineFace({
@@ -27,7 +27,7 @@ export default defineFace({
       action: invokeTool(
         'set_daily_goal',
         { calories_per_day: pathRef('/$form/new_goal_field') },
-        { escalationPrompt: "What's your daily calorie goal in kcal?" },
+        { askAgent: "What's your daily calorie goal in kcal?" },
       ),
     }),
     ...goalsBody(),

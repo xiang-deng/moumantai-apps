@@ -6,7 +6,7 @@
  * resolvers read. Transient in-memory state (missedCount, outputRateWindow)
  * lives in the refresh task module and rebuilds on restart.
  *
- * Generate migrations: `cd server && npm run db:generate -- zellij`
+ * Generate migrations: `npm run migrate-gen` (= `moumantai app migrate-gen .`)
  */
 
 import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core'

@@ -6,9 +6,10 @@
  * not the full viewport (use `read_pane` for that).
  */
 
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { asc } from 'drizzle-orm'
-import { cache_panes } from '../schema.js'
+import { cache_panes } from '../schema.ts'
 
 export default defineTool({
   name: 'list_panes',
@@ -16,9 +17,9 @@ export default defineTool({
     'List all currently-tracked zellij panes across all sessions. Returns ' +
     'pane_key (use with read_pane / view_pane), command, cwd, session, tab, ' +
     'exit status, last-changed timestamp, and the tail line of each pane.',
-  parameters: {},
-  execute: async ({ db }) => {
-    const rows = db
+  input: z.object({}),
+  execute: async (ctx) => {
+    const rows = ctx.db
       .select({
         pane_key: cache_panes.pane_key,
         session_name: cache_panes.session_name,

@@ -1,7 +1,7 @@
-import { defineFace } from 'moumantai'
-import { scaffold, column, list } from 'moumantai/ui'
-import { resolve } from './history.resolve.js'
-import { historyItemTemplates } from './history.parts.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column, list } from '@moumantai/app/ui'
+import { resolve } from './history.resolve.ts'
+import { historyItemTemplates } from './history.parts.ts'
 
 /**
  * Compact (watch): scrolling list of the last 7 days. The resolver always

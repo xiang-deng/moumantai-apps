@@ -2,11 +2,11 @@
  * Scoreboard face — expanded variant (phone/tablet/web): TopBar + body.
  */
 
-import { defineFace } from 'moumantai'
-import { scaffold, topBar, column } from 'moumantai/ui'
-import { resolve } from './scoreboard.resolve.js'
-import { scoreboardBody } from './scoreboard.parts.js'
-import { LEAGUE_KEYS_PROMPT } from '../../leagues.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, topBar, column } from '@moumantai/app/ui'
+import { resolve } from './scoreboard.resolve.ts'
+import { scoreboardBody } from './scoreboard.parts.ts'
+import { LEAGUE_KEYS_PROMPT } from '../../leagues.ts'
 
 const BODY_CHILDREN = [
   'header_row',

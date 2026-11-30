@@ -10,15 +10,15 @@
  * "Pane closed" message.
  */
 
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { eq } from 'drizzle-orm'
 
-import { cache_panes } from '../../schema.js'
+import { cache_panes } from '../../schema.ts'
 import {
   assignSection, formatRuntimeOrExit,
   STATUS_DOT, STATUS_PILL,
-} from '../../lib/status.js'
-import { deriveHeader, ellipsizeHead, ellipsizeTail } from '../../lib/command-display.js'
+} from '../../lib/status.ts'
+import { deriveHeader, ellipsizeHead, ellipsizeTail } from '../../lib/command-display.ts'
 
 export type PaneParams = {
   pane_key?: string
@@ -57,14 +57,9 @@ function compactSlice(text: string): string {
   return lines.slice(-6).join('\n')
 }
 
-export function resolve({
-  db,
-  params,
-}: {
-  db: BetterSQLite3Database
-  params: PaneParams
-  context?: Record<string, unknown>
-}) {
+export const resolve: FaceResolve = (ctx) => {
+  const db = ctx.db
+  const params = ctx.params as PaneParams
   const pane_key = params.pane_key ?? ''
   if (!pane_key) {
     return staleState('Open this view from a pane card on the Dashboard.')

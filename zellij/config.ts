@@ -3,7 +3,7 @@
  *
  * One knob: `zellij_binary` (defaults to PATH lookup). Override when zellij
  * is installed at a non-standard path (cargo, homebrew, etc.). Set via
- * `task server:cli -- config edit`.
+ * the host's settings domain for this app.
  */
 
 import { z } from 'zod'

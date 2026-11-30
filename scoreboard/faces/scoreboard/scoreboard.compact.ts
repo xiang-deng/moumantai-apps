@@ -7,11 +7,11 @@
  * so a partial call (e.g. `{dayOffset: -1}`) keeps the current league.
  */
 
-import { defineFace } from 'moumantai'
-import { scaffold, column, emptyState, pathRef } from 'moumantai/ui'
-import { resolve } from './scoreboard.resolve.js'
-import { scoreboardCompactBody } from './scoreboard.parts.js'
-import { LEAGUE_KEYS_PROMPT } from '../../leagues.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column, emptyState, pathRef } from '@moumantai/app/ui'
+import { resolve } from './scoreboard.resolve.ts'
+import { scoreboardCompactBody } from './scoreboard.parts.ts'
+import { LEAGUE_KEYS_PROMPT } from '../../leagues.ts'
 
 const BODY_CHILDREN = [
   'header_col',

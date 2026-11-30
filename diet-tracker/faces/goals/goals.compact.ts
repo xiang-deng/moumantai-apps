@@ -1,6 +1,6 @@
-import { defineFace } from 'moumantai'
-import { scaffold, column, kpi, chip, invokeTool, pathRef } from 'moumantai/ui'
-import { resolve } from './goals.resolve.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, column, kpi, chip, invokeTool, pathRef } from '@moumantai/app/ui'
+import { resolve } from './goals.resolve.ts'
 
 /**
  * Compact (watch): current goal as a KPI tile + one chip to edit via chat.
@@ -20,7 +20,7 @@ export default defineFace({
     ...kpi('goal_kpi', pathRef('/goal/display'), 'daily kcal target'),
     chip('edit_chip', 'Edit goal', {
       action: invokeTool('set_daily_goal', undefined, {
-        escalationPrompt: "What's your daily calorie goal in kcal?",
+        askAgent: "What's your daily calorie goal in kcal?",
       }),
     }),
   ],

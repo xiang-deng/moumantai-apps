@@ -1,6 +1,7 @@
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { sum, count, desc, gte, sql } from 'drizzle-orm'
-import { expenses } from '../schema.js'
+import { expenses } from '../schema.ts'
 
 /**
  * Category breakdown for the last N days. Mirrors the categories face's
@@ -10,18 +11,19 @@ import { expenses } from '../schema.js'
 export default defineTool({
   name: 'categories_summary',
   description: 'Aggregate spending by category over the last N days (default 30, must be positive), sorted by total descending.',
-  parameters: {
-    days_back: { type: 'number', description: 'Window size in days (default 30, must be positive)' },
-  },
-  execute: async ({ params, db }) => {
-    // Coerce defensively — a negative/NaN value would slide the cutoff into
-    // the future and silently return zero rows.
-    const raw = Number(params.days_back ?? 30)
-    const days = Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 30
+  input: z.object({
+    days_back: z.number().positive().int().optional()
+      .describe('Window size in days (default 30, must be positive)'),
+  }),
+  execute: async (ctx, args) => {
+    // The schema already refuses a negative or fractional window, so the
+    // default is the only fallback left — a v1-style Number() coercion here
+    // would just re-check what zod validated.
+    const days = args.days_back ?? 30
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString()
     const cat = sql<string>`coalesce(${expenses.category}, 'Uncategorized')`
 
-    const rows = db.select({
+    const rows = ctx.db.select({
       category: cat,
       total: sum(expenses.amount),
       n: count(),

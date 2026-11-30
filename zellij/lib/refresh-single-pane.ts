@@ -9,11 +9,11 @@
 import { eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 
-import { cache_panes } from '../schema.js'
-import { buildConflictUpdateColumns } from './drizzle-helpers.js'
-import { listPanesJson, dumpScreen, type ZellijCliOptions } from './zellij-cli.js'
-import { parseListPanes } from './parse-list-panes.js'
-import { capViewport, hashViewport, extractTailLine } from './viewport.js'
+import { cache_panes } from '../schema.ts'
+import { buildConflictUpdateColumns } from './drizzle-helpers.ts'
+import { listPanesJson, dumpScreen, type ZellijCliOptions } from './zellij-cli.ts'
+import { parseListPanes } from './parse-list-panes.ts'
+import { capViewport, hashViewport, extractTailLine } from './viewport.ts'
 
 export interface RefreshSinglePaneResult {
   pane_key: string

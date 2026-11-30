@@ -1,0 +1,33 @@
+{
+  "name": "@moumantai-apps/scoreboard",
+  "version": "0.2.0",
+  "description": "Live game scores, schedules, and followed teams across NBA, NFL, NHL, MLB, and Premier League (EPL).",
+  "license": "MIT",
+  "type": "module",
+  "moumantai": {
+    "id": "scoreboard",
+    "displayName": "Sports",
+    "description": "Live game scores, schedules, and followed teams across NBA, NFL, NHL, MLB, and Premier League (EPL).",
+    "icon": "sports_score",
+    "color": "#1565C0",
+    "entry": "./index.ts",
+    "capabilities": [
+      "http",
+      "assets"
+    ],
+    "sdk": "^0.2.0",
+    "settingsVersion": 0
+  },
+  "scripts": {
+    "migrate-gen": "moumantai app migrate-gen ."
+  },
+  "dependencies": {
+    "@moumantai/app": "^0.2.0",
+    "drizzle-orm": "^0.45.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.6.0"
+  }
+}

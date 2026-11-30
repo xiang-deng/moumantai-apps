@@ -1,41 +1,52 @@
 {
   "name": "moumantai-examples",
-  "version": "1",
+  "version": "2",
+  "note": "Catalog of the reference mini-apps in this repo. Browsable and installable via `moumantai app search` / `moumantai app install <id>` or DSH Desktop/Web's Mini-Apps Catalog.",
   "apps": [
     {
       "id": "spend-tracker",
-      "version": "0.1.0",
+      "package": "@moumantai-apps/spend-tracker",
+      "version": "0.2.0",
       "subdir": "spend-tracker",
       "description": "Track daily expenses",
-      "moumantaiMinVersion": "0.1.0"
+      "capabilities": [],
+      "sdk": "^0.2.0"
     },
     {
       "id": "diet-tracker",
-      "version": "0.1.0",
+      "package": "@moumantai-apps/diet-tracker",
+      "version": "0.2.0",
       "subdir": "diet-tracker",
       "description": "Log meals; see today's calories, last 7 days, and daily goal progress",
-      "moumantaiMinVersion": "0.1.0"
+      "capabilities": [],
+      "sdk": "^0.2.0"
     },
     {
       "id": "todo",
-      "version": "0.1.0",
+      "package": "@moumantai-apps/todo",
+      "version": "0.2.0",
       "subdir": "todo",
       "description": "Track tasks — today, upcoming, inbox",
-      "moumantaiMinVersion": "0.1.0"
+      "capabilities": [],
+      "sdk": "^0.2.0"
     },
     {
       "id": "scoreboard",
-      "version": "0.1.0",
+      "package": "@moumantai-apps/scoreboard",
+      "version": "0.2.0",
       "subdir": "scoreboard",
-      "description": "Live game scores, schedules, and followed teams across NHL, NBA, NFL, MLB.",
-      "moumantaiMinVersion": "0.1.0"
+      "description": "Live game scores, schedules, and followed teams across NBA, NFL, NHL, MLB, and Premier League (EPL).",
+      "capabilities": ["http", "assets"],
+      "sdk": "^0.2.0"
     },
     {
       "id": "zellij",
-      "version": "0.1.0",
+      "package": "@moumantai-apps/zellij",
+      "version": "0.2.0",
       "subdir": "zellij",
       "description": "Read-only viewer for a local Zellij terminal multiplexer. Lists active panes, shows their viewport, and answers chat queries about pane state via the chat agent.",
-      "moumantaiMinVersion": "0.1.0"
+      "capabilities": [],
+      "sdk": "^0.2.0"
     }
   ]
 }

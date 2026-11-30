@@ -1,8 +1,8 @@
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { and, asc, gte, isNull, lte } from 'drizzle-orm'
-import { tasks } from '../../schema.js'
-import { addDaysIso, dayLabel, getTodayUtc, weekRangeLabel } from '../../utils/dates.js'
-import { priorityRowFields, rankPriority } from '../../utils/priority.js'
+import { tasks } from '../../schema.ts'
+import { addDaysIso, dayLabel, getTodayUtc, weekRangeLabel } from '../../utils/dates.ts'
+import { priorityRowFields, rankPriority } from '../../utils/priority.ts'
 
 export type UpcomingParams = {
   /** 'all' (default) or 'high'. */
@@ -13,10 +13,9 @@ export type UpcomingParams = {
 
 const VALID_RANGES = [7, 14, 30] as const
 
-export function resolve({
-  db,
-  params,
-}: { db: BetterSQLite3Database; params: UpcomingParams }) {
+export const resolve: FaceResolve = (ctx) => {
+  const db = ctx.db
+  const params = ctx.params as UpcomingParams
   const today = getTodayUtc()
   const tomorrow = addDaysIso(today, 1)
   const priorityFilter = params.priority_filter ?? 'all'

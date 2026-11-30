@@ -1,19 +1,20 @@
-import { defineTool } from 'moumantai'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
 import { eq } from 'drizzle-orm'
-import { expenses } from '../schema.js'
+import { expenses } from '../schema.ts'
 
 export default defineTool({
   name: 'delete_expense',
   description: 'Delete an expense by ID',
-  parameters: {
-    id: { type: 'string', required: true, description: 'Expense row ID' },
-  },
-  execute: async ({ params, db }) => {
-    const existing = db.select().from(expenses).where(eq(expenses.id, params.id as string)).get()
+  input: z.object({
+    id: z.string().describe('Expense row ID'),
+  }),
+  execute: async (ctx, args) => {
+    const existing = ctx.db.select().from(expenses).where(eq(expenses.id, args.id)).get()
     if (!existing) {
-      return { result: null, error: `Expense "${params.id}" not found` }
+      return { result: null, error: `Expense "${args.id}" not found` }
     }
-    db.delete(expenses).where(eq(expenses.id, params.id as string)).run()
-    return { result: { success: true, deleted: params.id } }
+    ctx.db.delete(expenses).where(eq(expenses.id, args.id)).run()
+    return { result: { success: true, deleted: args.id } }
   },
 })

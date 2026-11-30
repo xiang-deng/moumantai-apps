@@ -11,12 +11,13 @@
  *   - running, quiet                        → '10s'
  */
 
-import { defineFace } from 'moumantai'
-import type { RefreshContext } from 'moumantai'
-import { scaffold, column } from 'moumantai/ui'
-import { resolve } from './pane.resolve.js'
-import { paneCompactBody } from './pane.parts.js'
-import { refreshSinglePane } from '../../lib/refresh-single-pane.js'
+import { defineFace } from '@moumantai/app'
+import type { FaceBoundRefresh } from '@moumantai/app'
+import { scaffold, column } from '@moumantai/app/ui'
+import { resolve } from './pane.resolve.ts'
+import { paneCompactBody } from './pane.parts.ts'
+import { refreshSinglePane } from '../../lib/refresh-single-pane.ts'
+import { appRefreshContext, zellijBinary } from '../../lib/refresh-ctx.ts'
 
 const BODY_CHILDREN = [
   'header_row',
@@ -24,19 +25,19 @@ const BODY_CHILDREN = [
   'empty_compact',
 ]
 
-const PANE_REFRESH = {
+const PANE_REFRESH: FaceBoundRefresh = {
   every: '2s',
-  run: async (ctx: RefreshContext) => {
+  run: async (raw) => {
+    const ctx = appRefreshContext(raw)
     const params = (ctx.params ?? {}) as { pane_key?: string }
     if (!params.pane_key) return {}
     const sepAt = params.pane_key.indexOf(':')
     if (sepAt <= 0) return {}
     const session = params.pane_key.slice(0, sepAt)
     const paneId = params.pane_key.slice(sepAt + 1)
-    const cfg = (ctx.config ?? {}) as { zellij_binary?: string }
     try {
       const updated = await refreshSinglePane(ctx.db, session, paneId, {
-        binary: cfg.zellij_binary ?? 'zellij',
+        binary: zellijBinary(ctx.settings),
       })
       if (!updated) {
         // Pane gone — slow-poll; app-level prune will clean up.

@@ -6,10 +6,10 @@
  */
 
 import { z } from 'zod'
-import { LEAGUES, LEAGUE_LABEL, type LeagueKey } from './leagues.js'
+import { LEAGUES, LEAGUE_LABEL, type LeagueKey } from './leagues.ts'
 
 // The league set + labels live in the registry (leagues.ts); re-export them so
-// the existing `from '../context.js'` importers (faces, tools) keep working.
+// the existing `from '../context.ts'` importers (faces, tools) keep working.
 export { LEAGUES, LEAGUE_LABEL, type LeagueKey }
 
 /**
@@ -22,7 +22,7 @@ export const NAV_WINDOW_DAYS = 7
 // Day always defaults to today (no persisted day preference); the day-stepper
 // drives it per-view. Only the league preference is persisted.
 export const context = z.object({
-  default_league: z.enum(LEAGUES as [LeagueKey, ...LeagueKey[]]).default('nhl').describe(
+  default_league: z.enum(LEAGUES as [LeagueKey, ...LeagueKey[]]).default('nba').describe(
     "Default league shown when scoreboard opens. The user's preferred league.",
   ),
 })

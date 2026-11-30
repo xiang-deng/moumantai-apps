@@ -1,5 +1,5 @@
-import { text, progressRing, pathRef } from 'moumantai/ui'
-import type { ComponentDef } from 'moumantai/ui'
+import { text, progressRing, pathRef } from '@moumantai/app/ui'
+import type { ComponentDef } from '@moumantai/app/ui'
 
 /** Shared components for the Goals face: current-goal text + today's progress ring. */
 export function goalsBody(size = 160): ComponentDef[] {

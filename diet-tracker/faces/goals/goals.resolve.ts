@@ -1,8 +1,9 @@
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { desc, sql } from 'drizzle-orm'
-import { meals, goals } from '../../schema.js'
+import { meals, goals } from '../../schema.ts'
 
-export function resolve({ db }: { db: BetterSQLite3Database }): Record<string, unknown> {
+export const resolve: FaceResolve = (ctx) => {
+  const db = ctx.db
   const today = new Date().toISOString().slice(0, 10)
 
   const agg = db
@@ -15,7 +16,7 @@ export function resolve({ db }: { db: BetterSQLite3Database }): Record<string, u
   const goalCals = goalRow?.calories_per_day ?? 0
   const total = Number(agg?.total ?? 0)
   const hasGoal = goalCals > 0
-  const pct = hasGoal ? Math.min(100, Math.round((total / goalCals) * 100)) : 100
+  const pct = hasGoal ? Math.min(100, Math.round((total / goalCals) * 100)) : 0
 
   return {
     goal: {

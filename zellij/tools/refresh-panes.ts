@@ -6,8 +6,10 @@
  * says "refresh" or when the dashboard data looks stale.
  */
 
-import { defineTool } from 'moumantai'
-import { runRefreshPanes } from '../refresh-tasks/refresh-panes.js'
+import { z } from 'zod'
+import { defineTool } from '@moumantai/app'
+import { runRefreshPanes } from '../refresh-tasks/refresh-panes.ts'
+import { zellijBinary } from '../lib/refresh-ctx.ts'
 
 export default defineTool({
   name: 'refresh_panes',
@@ -15,13 +17,13 @@ export default defineTool({
     'Manually re-poll zellij now (list-sessions + list-panes + dump-screen) ' +
     'and upsert cache_panes. Cheap (~50ms for a typical session); safe to call ' +
     'when the user asks for fresh data.',
-  parameters: {},
-  execute: async ({ db, config }) => {
-    const cfg = (config ?? {}) as { zellij_binary?: string }
+  input: z.object({}),
+  execute: async (ctx) => {
     try {
       const result = await runRefreshPanes({
-        db,
-        config: { zellij_binary: cfg.zellij_binary ?? 'zellij' },
+        db: ctx.db,
+        // v1's `config` is v2's `settings`.
+        config: { zellij_binary: zellijBinary(ctx.settings) },
       })
       return {
         result: {

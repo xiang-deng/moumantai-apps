@@ -4,7 +4,7 @@
  * Three upstream-mirrored tables (`cache_*` prefix per agents.md Rule 1)
  * and one user-owned table (`followed_teams`).
  *
- * Generate migrations: `cd server && npm run db:generate -- scoreboard`
+ * Generate migrations: `npm run migrate-gen` (= `moumantai app migrate-gen .`)
  */
 
 import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core'
@@ -13,7 +13,7 @@ import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core'
 
 export const cache_games = sqliteTable('cache_games', {
   id: text('id').primaryKey(),                       // ESPN gameId
-  league: text('league').notNull(),                  // registry key: 'nhl'|'nba'|'nfl'|'mlb'|'wc'|'mls'
+  league: text('league').notNull(),                  // registry key: 'nba'|'nfl'|'nhl'|'mlb'|'epl'
   date: text('date').notNull(),                      // YYYY-MM-DD (UTC slice of start_time)
   status: text('status').notNull(),                  // 'pre' | 'live' | 'final' | 'postponed'
   period: text('period'),                            // '1st' | '2nd Half' | 'OT' (display)

@@ -1,14 +1,14 @@
-import { defineFace } from 'moumantai'
+import { defineFace } from '@moumantai/app'
 import {
   scaffold, topBar, column, chip, text,
   pathRef, invokeTool,
   sectionHeader,
-} from 'moumantai/ui'
-import { resolve } from './today.resolve.js'
+} from '@moumantai/app/ui'
+import { resolve } from './today.resolve.ts'
 import {
   todayStatLine, todayCelebration, todayCardRowTemplate,
   todayChipRail,
-} from './today.parts.js'
+} from './today.parts.ts'
 
 /**
  * Phone variant: Add-task chip → filter chip rail → date title + stat line
@@ -54,8 +54,9 @@ export default defineFace({
     ),
     chip('add_task_chip', 'Add task', {
       icon: 'add',
+      tone: 'accent',
       action: invokeTool('add_task', undefined, {
-        escalationPrompt: 'What task should I add? You can include priority (low/medium/high) and a due date.',
+        askAgent: 'What task should I add? You can include priority (low/medium/high) and a due date.',
       }),
     }),
     ...todayChipRail(),

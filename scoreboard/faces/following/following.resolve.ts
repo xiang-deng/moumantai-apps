@@ -7,12 +7,13 @@
  * `unfollow_team` tools (LLM-mediated).
  */
 
-import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import type { FaceResolve } from '@moumantai/app'
 import { asc, eq } from 'drizzle-orm'
-import { cache_teams, followed_teams } from '../../schema.js'
-import { LEAGUE_LABEL, type LeagueKey } from '../../context.js'
+import { cache_teams, followed_teams } from '../../schema.ts'
+import { LEAGUE_LABEL, type LeagueKey } from '../../context.ts'
 
-export function resolve({ db }: { db: BetterSQLite3Database }) {
+export const resolve: FaceResolve = (ctx) => {
+  const db = ctx.db
   const rows = db
     .select({
       id: cache_teams.id,

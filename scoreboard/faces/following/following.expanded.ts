@@ -2,10 +2,10 @@
  * Following face — expanded variant (phone/tablet/web): adds a TopBar.
  */
 
-import { defineFace } from 'moumantai'
-import { scaffold, topBar, column } from 'moumantai/ui'
-import { resolve } from './following.resolve.js'
-import { followingBody } from './following.parts.js'
+import { defineFace } from '@moumantai/app'
+import { scaffold, topBar, column } from '@moumantai/app/ui'
+import { resolve } from './following.resolve.ts'
+import { followingBody } from './following.parts.ts'
 
 // Drop the in-body title — the TopBar already shows "Following".
 const BODY_CHILDREN = ['empty_msg', 'teams_list']

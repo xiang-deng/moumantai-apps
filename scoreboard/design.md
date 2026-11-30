@@ -6,20 +6,20 @@
 
 ## Product brief
 
-Live scoreboards, schedules, and team-following across the US sports (NHL,
-NBA, NFL, MLB) and soccer (FIFA World Cup, MLS), backed by ESPN's unofficial
-public API.
+Live scoreboards, schedules, and team-following across US sports (NBA, NFL,
+NHL, MLB) and soccer (Premier League / EPL),
+backed by ESPN's unofficial public API.
 
 Leagues are a **data-driven registry** (`leagues.ts`): each entry is
-`{ label, sport, slug }`, so adding a competition (e.g. Premier League =
-`{ 'Premier League', 'soccer', 'eng.1' }`) is a one-line edit — the faces,
+`{ label, sport, slug }`, so adding a competition (e.g. MLS =
+`{ 'MLS', 'soccer', 'usa.1' }`) is a one-line edit — the faces,
 tools, refresh loop, and param validators all derive from it. Soccer-specific
 semantics (draws, count-up clock, halves, stage/round) are isolated in
 `sources/espn.ts`, keyed on `sport`, so every soccer competition shares them.
 
 **User stories**
 - US-1: As a user, I can see today's games (live + later) and yesterday's
-  finals at a glance, filtered to a chosen league (incl. the World Cup).
+  finals at a glance, filtered to a chosen league (US sports & soccer).
 - US-2: As a user, I can tap a game card to see scores + period/clock +
   records + team stats + last-play, and have it auto-refresh every 5–30s.
 - US-3: As a user, I can ask the assistant to follow / unfollow a team,
@@ -43,7 +43,7 @@ resolvers read) and one user-owned table.
 | Column | Type | Notes |
 |---|---|---|
 | `id` | text primary key | ESPN gameId |
-| `league` | text notnull | registry key: `'nhl' \| 'nba' \| 'nfl' \| 'mlb' \| 'wc' \| 'mls'` |
+| `league` | text notnull | registry key: `'nba' \| 'nfl' \| 'nhl' \| 'mlb' \| 'epl'` |
 | `date` | text notnull | YYYY-MM-DD (UTC slice of `start_time` — see Date bucketing) |
 | `status` | text notnull | `'pre' \| 'live' \| 'final' \| 'postponed'` |
 | `period` | text | `'1st' \| 'OT' \| '2nd Half'` (display) |

@@ -1,10 +1,10 @@
-import { defineFace } from 'moumantai'
+import { defineFace } from '@moumantai/app'
 import {
-  scaffold, topBar, column, chip, text,
+  scaffold, topBar, column, chip, text, emptyState,
   pathRef, invokeTool,
-} from 'moumantai/ui'
-import { resolve } from './upcoming.resolve.js'
-import { upcomingCardRowTemplate, upcomingChipRail } from './upcoming.parts.js'
+} from '@moumantai/app/ui'
+import { resolve } from './upcoming.resolve.ts'
+import { upcomingCardRowTemplate, upcomingChipRail } from './upcoming.parts.ts'
 
 /**
  * Phone variant: TopBar + Add-task chip + filter chip rail + range header
@@ -29,18 +29,22 @@ export default defineFace({
   components: [
     scaffold('root', { body: 'content', top_bar: 'top' }),
     topBar('top', 'Upcoming'),
-    column('content', ['add_task_chip', 'chip_rail', 'headline', 'upcoming_list'], {
+    column('content', ['add_task_chip', 'chip_rail', 'headline', 'upcoming_list', 'empty_msg'], {
       spacing: 16,
       padding: 16,
     }),
     chip('add_task_chip', 'Add task', {
       icon: 'add',
+      tone: 'accent',
       action: invokeTool('add_task', undefined, {
-        escalationPrompt: 'What task should I add? You can include priority (low/medium/high) and a due date.',
+        askAgent: 'What task should I add? You can include priority (low/medium/high) and a due date.',
       }),
     }),
     ...upcomingChipRail(),
     text('headline', pathRef('/summary/headline'), { typography: 'titleMedium' }),
     ...upcomingCardRowTemplate(),
+    ...emptyState('empty_msg', 'Nothing scheduled in this window', {
+      visible: pathRef('/summary/is_empty'),
+    }),
   ],
 })

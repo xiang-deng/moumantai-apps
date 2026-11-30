@@ -1,6 +1,6 @@
 import { sqliteTable, text, real } from 'drizzle-orm/sqlite-core'
 import { sql } from 'drizzle-orm'
-import { id, timestamps } from 'moumantai'
+import { id, timestamps } from '@moumantai/app'
 
 export const expenses = sqliteTable('expenses', {
   ...id(),
