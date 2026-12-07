@@ -12,7 +12,7 @@ moumantai app install agent-deck          # from the example catalog
 moumantai app link ./apps/agent-deck
 ```
 
-Tap **Seed Demo** (`simulate_session`) on the empty state to preview both Question and Approval flows without waiting for a live coding session.
+Tap **Try Demo** on the empty state (or the top **Demo** chip, which calls `simulate_session`) to preview both Question and Approval flows without waiting for a live coding session.
 
 ## DSH Desktop / Web (zero setup)
 
