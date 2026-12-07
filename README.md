@@ -3,7 +3,7 @@
 Reference plugin apps for [Moumantai](https://github.com/xiang-deng/moumantai).
 Each app is a self-contained **npm package**: a `package.json#moumantai` manifest,
 a Drizzle schema, `defineTool` tools, and `defineFace` faces that render natively
-across the PWA, Android, Wear OS, and ESP32 clients. They double as worked
+across the PWA, Android, Wear OS, Rokid Glasses, and ESP32 clients. They double as worked
 examples for the
 [`build-moumantai-app`](https://github.com/xiang-deng/moumantai) authoring workflow.
 
@@ -12,13 +12,16 @@ This repo is consumed as a git submodule of the main Moumantai repo (mounted at
 
 ## Apps
 
-| id              | package                         | Capabilities     | What it does                                                                                         |
-| --------------- | ------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------- |
-| `spend-tracker` | `@moumantai-apps/spend-tracker` | —                | Track daily expenses.                                                                                |
-| `diet-tracker`  | `@moumantai-apps/diet-tracker`  | —                | Log meals; today's calories, last 7 days, daily goal progress.                                       |
-| `todo`          | `@moumantai-apps/todo`          | —                | Track tasks — today, upcoming, inbox.                                                                |
-| `scoreboard`    | `@moumantai-apps/scoreboard`    | `http`, `assets` | Live game scores, schedules, and followed teams across NBA, NFL, NHL, MLB, and Premier League (EPL). |
-| `zellij`        | `@moumantai-apps/zellij`        | —                | Read-only viewer for local Zellij terminal sessions — panes, viewport, chat queries.                 |
+| id              | package                         | Capabilities     | What it does                                                                                                                                     |
+| --------------- | ------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `spend-tracker` | `@moumantai-apps/spend-tracker` | —                | Track daily expenses.                                                                                                                            |
+| `diet-tracker`  | `@moumantai-apps/diet-tracker`  | —                | Log meals; today's calories, last 7 days, daily goal progress.                                                                                   |
+| `todo`          | `@moumantai-apps/todo`          | —                | Track tasks — today, upcoming, inbox.                                                                                                            |
+| `scoreboard`    | `@moumantai-apps/scoreboard`    | `http`, `assets` | Live game scores, schedules, and followed teams across NBA, NFL, NHL, MLB, and Premier League (EPL).                                             |
+| `zellij`        | `@moumantai-apps/zellij`        | —                | Read-only viewer for local Zellij terminal sessions — panes, viewport, chat queries.                                                             |
+| [`agent-deck`](./agent-deck/README.md) | `@moumantai-apps/agent-deck` | — | Lightweight 2-face session viewer & remote control for DSH and Claude Code — live progress, structured questions, approvals, and follow-ups. |
+| `field-lens`    | `@moumantai-apps/field-lens`    | `http`           | Active POV vision, Yuka-style Fit Scorecards, Cal AI portion scaling, Open Food Facts barcode lookup, visual memory vault, and cross-app router. |
+| `market-pulse`  | `@moumantai-apps/market-pulse`  | `http`           | Live AI market, portfolio, and catalyst radar for stocks, ETFs, and crypto.                                                                      |
 
 ## Install
 
@@ -34,8 +37,7 @@ moumantai app list
 ```
 
 An app that requests capabilities lands in `staged` until they are granted:
-`moumantai app approve <id>`. `scoreboard` is the only app here that asks for
-any (`http` to reach ESPN's public API, `assets` to cache team logos).
+`moumantai app approve <id>`. Apps requesting permissions here: `scoreboard` (`http` for ESPN public API, `assets` for team logos), `field-lens` (`http` for Open Food Facts barcode lookup), and `market-pulse` (`http` for Yahoo Finance & Alternative.me). For `agent-deck` optional Claude Code hooks (and zero-setup DSH companion bridge), see [`agent-deck/README.md`](./agent-deck/README.md).
 
 ## Anatomy of an app
 
@@ -46,8 +48,8 @@ any (`http` to reach ESPN's public API, `assets` to cache team logos).
   schema.ts             # Drizzle tables (`id()`, `timestamps()` from '@moumantai/app')
   tools/*.ts            # `defineTool({ name, description, input: z.object({…}), execute })`
   faces/<face>/
-    <face>.compact.ts   # `defineFace({ kind: 'compact', … })` — watch / HMI
-    <face>.expanded.ts  # `defineFace({ kind: 'expanded', … })` — phone / tablet / web
+    <face>.compact.ts   # `defineFace({ kind: 'compact', … })` — Watch / Rokid Glasses HUD
+    <face>.expanded.ts  # `defineFace({ kind: 'expanded', … })` — Phone / Tablet / Web / 320dp HMI
     <face>.parts.ts     # shared component builders
     <face>.resolve.ts   # the resolver both variants share
   drizzle/              # generated migrations (`npm run migrate-gen`)

@@ -1,0 +1,32 @@
+{
+  "name": "@moumantai-apps/market-pulse",
+  "version": "0.5.0",
+  "description": "Live AI market, portfolio, and catalyst radar for stocks, ETFs, and crypto with personal investment thesis tracking and custom % move alerts.",
+  "license": "MIT",
+  "type": "module",
+  "moumantai": {
+    "id": "market-pulse",
+    "displayName": "Market Pulse",
+    "description": "Live market watchlist, portfolio P&L, personal investment thesis tracking, and AI catalyst alerts for stocks, ETFs, and crypto.",
+    "icon": "trending_up",
+    "color": "#2E7D32",
+    "entry": "./index.ts",
+    "capabilities": [
+      "http"
+    ],
+    "sdk": "^0.2.0",
+    "settingsVersion": 0
+  },
+  "scripts": {
+    "migrate-gen": "moumantai app migrate-gen ."
+  },
+  "dependencies": {
+    "@moumantai/app": "^0.2.0",
+    "drizzle-orm": "^0.45.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.6.0"
+  }
+}

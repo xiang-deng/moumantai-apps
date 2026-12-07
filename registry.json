@@ -47,6 +47,33 @@
       "description": "Read-only viewer for a local Zellij terminal multiplexer. Lists active panes, shows their viewport, and answers chat queries about pane state via the chat agent.",
       "capabilities": [],
       "sdk": "^0.2.0"
+    },
+    {
+      "id": "agent-deck",
+      "package": "@moumantai-apps/agent-deck",
+      "version": "0.6.0",
+      "subdir": "agent-deck",
+      "description": "Clean 2-face session viewer & remote control for DSH and Claude Code — live progress, 1-tap structured agent questions, approvals, and follow-ups across Phone, Watch, and Rokid Glasses.",
+      "capabilities": [],
+      "sdk": "^0.2.0"
+    },
+    {
+      "id": "field-lens",
+      "package": "@moumantai-apps/field-lens",
+      "version": "0.5.0",
+      "subdir": "field-lens",
+      "description": "Active POV vision, Yuka-style Fit Scorecards, Cal AI portion scaling, Open Food Facts barcode lookup, visual memory vault, and cross-app router to Diet, Spend, or Todo.",
+      "capabilities": ["http"],
+      "sdk": "^0.2.0"
+    },
+    {
+      "id": "market-pulse",
+      "package": "@moumantai-apps/market-pulse",
+      "version": "0.5.0",
+      "subdir": "market-pulse",
+      "description": "Live AI market, portfolio, and catalyst radar — Apple Stocks-style sparklined watchlist, Day/52W range meters, inline macro strip, allocation bars, theses, and alerts.",
+      "capabilities": ["http"],
+      "sdk": "^0.2.0"
     }
   ]
 }

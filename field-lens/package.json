@@ -1,0 +1,32 @@
+{
+  "name": "@moumantai-apps/field-lens",
+  "version": "0.5.0",
+  "description": "Active POV vision verdicts, Yuka-style Fit Scores, Cal AI portion adjuster, Open Food Facts barcode lookup, visual memory vault, and cross-app router",
+  "license": "MIT",
+  "type": "module",
+  "moumantai": {
+    "id": "field-lens",
+    "displayName": "Field Lens",
+    "description": "Personalized POV verdicts, Fit Scores, Open Food Facts nutrition lookup, visual memory vault, and cross-app router",
+    "icon": "photo_camera",
+    "color": "#00BFA5",
+    "entry": "./index.ts",
+    "capabilities": [
+      "http"
+    ],
+    "sdk": "^0.2.0",
+    "settingsVersion": 0
+  },
+  "scripts": {
+    "migrate-gen": "moumantai app migrate-gen ."
+  },
+  "dependencies": {
+    "@moumantai/app": "^0.2.0",
+    "drizzle-orm": "^0.45.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.6.0"
+  }
+}
